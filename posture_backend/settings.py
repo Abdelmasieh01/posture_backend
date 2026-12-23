@@ -75,8 +75,7 @@ DATABASES = {
 }
 
 # InMemoryChannelLayer stores WebSocket groups in a Python dictionary inside this process's RAM.
-# This avoids installing Redis, which is ideal for a single-process school demo,
-# but means you cannot run multiple worker processes (they wouldn't share memory).
+# This avoids installing Redis, but means you cannot run multiple worker processes.
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels.layers.InMemoryChannelLayer",
@@ -106,3 +105,11 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+CSRF_TRUSTED_ORIGINS = config("CSRF_TRUSTED_ORIGINS", default="", cast=Csv())
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
+FILE_UPLOAD_PERMISSIONS = 0o644
+FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o755
